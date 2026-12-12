@@ -1,0 +1,8 @@
+{
+  "appId": "com.mergifystudios.scanonce",
+  "appName": "ScanOnce",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
