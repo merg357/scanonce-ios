@@ -2,6 +2,7 @@ import Foundation
 import UIKit
 import WebKit
 import Capacitor
+import StoreKit
 
 /// ScanOnceBridgePlugin — iOS counterpart of the Android shell's native
 /// surface for ScanOnce (MainActivity.java): `BillingBridge` (Play Billing
@@ -40,7 +41,9 @@ public class ScanOnceBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "billingRestore", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "saveTextFile", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "saveBlob", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "openExternal", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "openExternal", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "copyText", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise)
     ]
 
     private static let shimJS = #"""
@@ -56,7 +59,11 @@ public class ScanOnceBridgePlugin: CAPPlugin, CAPBridgedPlugin {
     buyPack: function(productId){ callNative('billingBuyPack', {productId: productId || ''}); },
     restore: function(){ callNative('billingRestore', {}); }
   };
+  window.ReviewBridge = {
+    requestReview: function(){ callNative('requestReview', {}); }
+  };
   window.AndroidBridge = {
+    copyText: function(text){ callNative('copyText', {text: text || ''}); },
     saveTextFile: function(name, content){ callNative('saveTextFile', {name: name || 'scanonce-export.txt', content: content || ''}); },
     saveBlob: function(b64, name){ callNative('saveBlob', {base64: b64 || '', name: name || 'scanonce-export.txt'}); },
     setSubScreen: function(sub){ window.__soSubScreen = sub; },
@@ -155,6 +162,24 @@ public class ScanOnceBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         call.resolve()
     }
     @objc func billingRestore(_ call: CAPPluginCall) { store.restore(); call.resolve() }
+
+    @objc func copyText(_ call: CAPPluginCall) {
+        UIPasteboard.general.string = call.getString("text") ?? ""
+        call.resolve()
+    }
+
+    // Play In-App Review parity: SKStoreReviewController. Like the Android
+    // API, it gives no signal about what the user did — we report that the
+    // request was made through __onReviewResult(true).
+    @objc func requestReview(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { [weak self] in
+            if let scene = self?.bridge?.viewController?.view.window?.windowScene {
+                SKStoreReviewController.requestReview(in: scene)
+            }
+            self?.eval("window.__onReviewResult&&window.__onReviewResult(true)")
+        }
+        call.resolve()
+    }
 
     private func presentShare(items: [Any], _ call: CAPPluginCall) {
         DispatchQueue.main.async { [weak self] in

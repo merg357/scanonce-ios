@@ -142,6 +142,29 @@ ul.plain{margin:0; padding-left:18px;} ul.plain li{margin-bottom:5px;}
 .moreitem{display:flex; width:100%; align-items:center; gap:var(--sp-3); text-align:left; padding:var(--sp-3) var(--sp-2);
   border-bottom:1px solid var(--outline); font-size:15px;}
 .moreitem .chev{margin-left:auto; color:var(--on-variant);}
+.xrow{display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:none; border:0; border-top:1px solid var(--outline); color:var(--on-surface); padding:12px 2px; min-height:48px; transition:transform var(--dur-2) ease, background var(--dur-2) ease}
+.xrow:first-child{border-top:0}
+.xrow:active{transform:scale(.985)}
+.xrow .xt{flex:1; min-width:0}
+.xrow .xt b{display:block; font-size:15px; line-height:1.25}
+.xrow .xt span{display:block; color:var(--on-variant); font-size:13px; line-height:1.35}
+.xrow .go{color:var(--primary); font-size:20px; flex:0 0 auto}
+/* document mode */
+.docrow{display:flex; gap:var(--sp-3); width:100%; text-align:left; align-items:center;
+  background:var(--surface-1); border:1px solid var(--outline); border-radius:var(--r-lg);
+  padding:var(--sp-3); margin-bottom:var(--sp-2);}
+.docrow img{width:46px; height:62px; object-fit:cover; border-radius:6px; background:#fff; flex:0 0 46px;}
+.docpage{display:flex; gap:var(--sp-3); align-items:center; background:var(--surface); border:1px solid var(--outline);
+  border-radius:var(--r-md); padding:var(--sp-2); margin-bottom:var(--sp-2);}
+.docpage img{width:52px; height:70px; object-fit:cover; border-radius:6px; background:#fff; flex:0 0 52px;}
+.docpage .acts{margin-left:auto; display:flex; gap:6px;}
+.docpage .acts button{min-height:40px; min-width:40px; border:1px solid var(--outline); border-radius:8px;
+  background:var(--surface-2); font-weight:700; padding:0 8px;}
+.reviewwrap{position:relative; width:100%; margin-bottom:var(--sp-3);}
+.reviewwrap img{width:100%; display:block; border-radius:var(--r-md); background:#000;}
+.reviewwrap svg{position:absolute; left:0; top:0; width:100%; height:100%; touch-action:none;}
+.reviewwrap .quad{fill:rgba(45,212,191,.13); stroke:#2dd4bf; stroke-width:3;}
+.reviewwrap .hdl{fill:rgba(11,16,23,.55); stroke:#2dd4bf; stroke-width:3; cursor:grab;}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important; transition-duration:.01ms !important;}
 }
@@ -166,6 +189,8 @@ ul.plain{margin:0; padding-left:18px;} ul.plain li{margin-bottom:5px;}
       <button class="btn primary block" id="heroScan">Scan a card</button>
       <div style="height:10px"></div>
       <button class="btn block" id="heroManual">Add a card by hand</button>
+      <div style="height:10px"></div>
+      <button class="btn block" id="heroDoc">Scan a document to PDF</button>
     </div>
     <div id="homeSummary"></div>
     <div class="card">
@@ -185,19 +210,32 @@ ul.plain{margin:0; padding-left:18px;} ul.plain li{margin-bottom:5px;}
       every tier — your collection is yours, never held hostage.</p>
     </div>
     <div class="card">
-      <h2>Free vs Pro — honestly</h2>
+      <h2>New in 1.1 — scan documents to PDF</h2>
+      <p class="mut">ScanOnce also scans paper now. Photograph a document and it
+      finds the page edges, straightens the perspective and cleans the page up,
+      then builds a tidy multi-page PDF — a contract, a form, a stack of
+      receipts, the kids' paperwork. Add as many pages as you need and export
+      one PDF.</p>
+      <p class="mut">Documents are made <b>entirely on this phone</b>. The photos
+      are never uploaded, there is no account and no cloud — the PDF is built
+      here and saved where you choose. Document scanning costs us nothing per
+      page, so it is <b>free on every tier</b> — no Pro needed, no page cap
+      from us.</p>
+      <button class="btn block" id="homeDocBtn">Open the document scanner</button>
+    </div>
+    <div class="card">
+      <h2>Everything is included</h2>
       <table class="tiers">
-        <tr><th style="width:52%">Free</th><th>Pro — $4.99/month</th></tr>
-        <tr><td>25 scans included, then scan packs</td><td>Unlimited scanning</td></tr>
-        <tr><td>Full collection, totals, search &amp; filters</td><td>Everything in Free</td></tr>
-        <tr><td>CSV export &amp; backup — always free</td><td>Priority value refreshes</td></tr>
-        <tr><td>Values shown with their sold listings</td><td>Cancel anytime in App Store</td></tr>
+        <tr><th style="width:52%">Included</th><th>Full Edition</th></tr>
+        <tr><td>Unlimited scanning</td><td>Unlimited scanning</td></tr>
+        <tr><td>Full collection, totals, search &amp; filters</td><td>Everything, always</td></tr>
+        <tr><td>CSV export &amp; backup</td><td>Included</td></tr>
+        <tr><td>Document scanning &amp; PDF export</td><td>Included</td></tr>
+        <tr><td>Values shown with their sold listings</td><td>No subscription, ever</td></tr>
       </table>
-      <p class="small mut">Scanning costs real money per card on our side, so it
-      is metered — that is the honest reason for the cap and the subscription.
-      Pro renews automatically until you cancel. Scan packs are one-time
-      purchases and never expire.</p>
-      <button class="btn goldb block" id="homeProBtn">See Pro &amp; scan packs</button>
+      <p class="small mut">This is the full edition: every feature is included
+      with your purchase. No in-app purchases, no subscription, nothing held back.</p>
+      <button class="btn goldb block" id="homeProBtn">See Pro</button>
     </div>
     <div class="card">
       <h2>How it works</h2>
@@ -210,6 +248,11 @@ ul.plain{margin:0; padding-left:18px;} ul.plain li{margin-bottom:5px;}
         <li>Tap <b>Add to collection</b>. The card is filed and your total updates.</li>
         <li>Export a CSV or a backup whenever you want — it is your data.</li>
       </ol>
+    </div>
+    <div class="card" id="xpromo-home-card">
+      <h3>More tools from Mergify Studios</h3>
+      <div id="xtools-home"></div>
+      <p class="small mut" style="margin-top:10px">The only links this app opens are App Store pages for our other apps, handed to the App Store app.</p>
     </div>
   </section>
 
@@ -265,6 +308,10 @@ ul.plain{margin:0; padding-left:18px;} ul.plain li{margin-bottom:5px;}
       <p class="mut small">Scan your first card or add one by hand. It will show up here with its value.</p>
       <button class="btn primary block" id="emptyScan">Scan a card</button>
     </div>
+    <button class="btn block" id="collSummary">Collection summary — copy &amp; share (free, always)</button>
+    <div style="height:10px"></div>
+    <button class="btn block" id="collDupes">Duplicates &amp; trade list (free, always)</button>
+    <div style="height:10px"></div>
     <button class="btn block" id="collExport">Export collection as CSV (free, always)</button>
   </section>
 
@@ -274,13 +321,13 @@ ul.plain{margin:0; padding-left:18px;} ul.plain li{margin-bottom:5px;}
       <h3>Your plan</h3>
       <div id="planLine" class="small"></div>
       <div style="height:10px"></div>
-      <button class="btn goldb block" id="moreProBtn">Pro &amp; scan packs</button>
+      <button class="btn goldb block" id="moreProBtn">Pro — one-time unlock</button>
     </div>
     <div class="card" style="padding-top:6px; padding-bottom:6px">
+      <button class="moreitem" id="mDocs">Document scanner — paper to PDF <span class="chev">›</span></button>
       <button class="moreitem" id="mGuide">Guide — how everything works <span class="chev">›</span></button>
       <button class="moreitem" id="mLanding">About ScanOnce (the landing page) <span class="chev">›</span></button>
       <button class="moreitem" id="mAdd">Add a card by hand <span class="chev">›</span></button>
-      <button class="moreitem" id="mPromo">Pro &amp; scan packs <span class="chev">›</span></button>
       <button class="moreitem" id="mBackup">Backup my collection <span class="chev">›</span></button>
       <button class="moreitem" id="mRestoreBtn">Restore from a backup <span class="chev">›</span></button>
       <input type="file" id="restoreInput" accept=".json,application/json" style="display:none">
@@ -292,10 +339,15 @@ ul.plain{margin:0; padding-left:18px;} ul.plain li{margin-bottom:5px;}
       <div class="kv"><span class="k">Value data</span><span id="providerLine">—</span></div>
       <div class="kv"><span class="k">Scanning service</span><span id="killLine">—</span></div>
       <div class="kv"><span class="k">Collection storage</span><span>On this phone only</span></div>
-      <div class="kv"><span class="k">Version</span><span>ScanOnce 1.0.0</span></div>
+      <div class="kv"><span class="k">Version</span><span>ScanOnce 1.6.0</span></div>
       <p class="tiny mut">Photos are sent to the identification service only when you
       scan, and are not kept. Your collection never leaves this phone unless you
       export it yourself.</p>
+    </div>
+    <div class="card" id="xpromo-more-card">
+      <h3>More tools from Mergify Studios</h3>
+      <div id="xtools-more"></div>
+      <p class="small mut" style="margin-top:10px">The only links this app opens are App Store pages for our other apps, handed to the App Store app.</p>
     </div>
   </section>
 </div>
@@ -315,6 +367,9 @@ ul.plain{margin:0; padding-left:18px;} ul.plain li{margin-bottom:5px;}
   <div class="sheet" id="sheetBox"></div>
 </div>
 <div class="toast" id="toast"></div>
+<!-- document-mode capture inputs (live outside the re-rendered sub-screen) -->
+<input type="file" id="docCamInput" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="docPickInput" accept="image/*" style="display:none">
 
 <!-- ============ TAB BAR ============ -->
 <nav class="tabbar"><div class="in">
@@ -347,10 +402,9 @@ function hashStr(s){ let h = 2166136261; s = String(s); for (let i=0;i<s.length;
 function mulberry(seed){ let a = seed>>>0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a>>>15, 1|a); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; }
 
 /* ================= state ================= */
-const LS_KEY = "scanonce_v1";
+const LS_KEY = "scanonce_v1", PROMO_KEY = "scanonce_promo", GUARD_KEY = "scanonce_promo_guard";
 const FREE_SCANS = 25;
 const PACK_CREDITS = { scan_pack_25:25, scan_pack_100:100, scan_pack_300:300 };
-const PACK_FALLBACK = { scan_pack_25:"$3.99", scan_pack_100:"$9.99", scan_pack_300:"$19.99" };
 let S = { cards:[], theme:"dark", freeUsed:0, packCredits:0, filter:"All", sort:"value-desc", query:"" };
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
 function load(){
@@ -359,28 +413,32 @@ function load(){
     if (raw){ const p = JSON.parse(raw); if (p && Array.isArray(p.cards)) S = Object.assign(S, p); }
   }catch(e){}
 }
+function getPromo(){ try{ return JSON.parse(localStorage.getItem(PROMO_KEY)||"null"); }catch(e){ return null; } }
+function setPromo(v){ try{ v ? localStorage.setItem(PROMO_KEY, JSON.stringify(v)) : localStorage.removeItem(PROMO_KEY); }catch(e){} }
+function getGuard(){ try{ return JSON.parse(localStorage.getItem(GUARD_KEY)||"{}"); }catch(e){ return {}; } }
+function setGuard(g){ try{ localStorage.setItem(GUARD_KEY, JSON.stringify(g)); }catch(e){} }
 
 /* ================= billing mirror ================= */
-let billing = { status:"unknown", proOwned:false, proPrice:null, packPrices:{}, debug:"" };
+let billing = { status:"unknown", owned:false, subOwned:false, proOwned:false, price:null, proPrice:null, packPrices:{}, debug:"" };
 let buyWatchdog = null;
-window.__onBilling = function(json){
-  try{ billing = JSON.parse(json); }catch(e){ return; }
-  try{ localStorage.setItem("scanonce_pro_mirror", billing.proOwned ? "1" : "0"); }catch(e){}
-  renderPlanBits();
-  if (current && current.name === "pro") renderPro();
-};
-window.__onPack = function(productId){
-  const n = PACK_CREDITS[productId] || 0;
-  if (n > 0){ S.packCredits += n; save(); renderPlanBits(); toast(n + " scans added to your balance."); }
-  if (current && current.name === "pro") renderPro();
-};
-function billingRefresh(){ try{ window.BillingBridge && BillingBridge.refresh(); }catch(e){} }
+window.__onBilling = function(){};
+window.__onPack = function(){};
+function billingRefresh(){}
 function proOwned(){
-  if (billing.proOwned) return true;
+  if (billing.owned || billing.subOwned || billing.proOwned) return true;
   try{ return localStorage.getItem("scanonce_pro_mirror") === "1"; }catch(e){ return false; }
 }
-function promoActive(){ return false; } /* iOS: promo-code entry removed (2026-12-02 ruling) — entitlement is purchase-only. */
-function isPro(){ return proOwned() || promoActive(); }
+/* Edition: FULL EDITION (2026-12-29) — $1.99 paid-upfront; everything is
+   included, isPro pinned true, no purchase/restore flow ships on iOS. */
+function proSource(){
+  if (billing.owned) return "unlock";
+  if (billing.subOwned || billing.proOwned) return "sub";
+  if (promoActive()) return "promo";
+  if (proOwned()) return "unlock";
+  return "";
+}
+function promoActive(){ return false; }
+function isPro(){ return true; }
 function scansLeft(){
   if (isPro()) return Infinity;
   return Math.max(0, FREE_SCANS - S.freeUsed) + S.packCredits;
@@ -560,6 +618,10 @@ function renderSub(){
   else if (current.name === "pro") renderPro();
   else if (current.name === "guide") renderGuide();
   else if (current.name === "addform") renderAddForm(current.param);
+  else if (current.name === "docs") renderDocs();
+  else if (current.name === "duplicates") renderDuplicates();
+  else if (current.name === "summary") renderSummary();
+  else if (current.name === "docedit") renderDocEdit();
 }
 function PRBack(){
   if (sheetOpen){ closeSheet(); return true; }
@@ -597,19 +659,11 @@ function renderPlanBits(){
   }
   const sl = $("#scanCreditLine");
   if (sl){
-    if (isPro()) sl.textContent = "Pro is active — scanning is unlimited.";
-    else {
-      const free = Math.max(0, FREE_SCANS - S.freeUsed);
-      sl.textContent = free > 0
-        ? free + " free scans left" + (S.packCredits ? ", plus " + S.packCredits + " pack scans." : ". After that, scan packs or Pro.")
-        : (S.packCredits > 0 ? S.packCredits + " pack scans left." : "No scans left — get a scan pack or Pro to keep scanning.");
-    }
+    sl.textContent = "Full Edition — scanning is unlimited.";
   }
   const pl = $("#planLine");
   if (pl){
-    if (proOwned()) pl.innerHTML = "You are on <b>Pro</b> (App Store subscription). Unlimited scanning is on.";
-    else pl.innerHTML = "Free plan — <b>" + Math.max(0, FREE_SCANS - S.freeUsed) + "</b> of " + FREE_SCANS +
-      " free scans left" + (S.packCredits ? ", plus <b>" + S.packCredits + "</b> pack scans" : "") + ".";
+    pl.innerHTML = "You are on the <b>Full Edition</b> — unlimited scanning is on. Everything is included.";
   }
   const pl2 = $("#providerLine"); if (pl2) pl2.textContent = Provider.sourceName;
   const kl = $("#killLine"); if (kl) kl.textContent = configNote;
@@ -619,20 +673,20 @@ function renderPlanBits(){
 function renderHome(){
   renderPlanBits();
   const box = $("#homeSummary");
-  const total = S.cards.reduce((a, c) => a + (Number(c.value) || 0) * (Number(c.qty) || 1), 0);
+  const total = S.cards.reduce((a, c) => a + effectiveValue(c) * (Number(c.qty) || 1), 0);
   if (!S.cards.length){
     box.innerHTML = '<div class="card"><h2>Your collection starts empty</h2>' +
       '<p class="mut small">Scan a card and it lands here with its value. The first ' + FREE_SCANS +
       ' scans are free.</p></div>';
     return;
   }
-  const top = S.cards.slice().sort((a, b) => (b.value * b.qty) - (a.value * a.qty))[0];
+  const top = S.cards.slice().sort((a, b) => (effectiveValue(b) * (b.qty || 1)) - (effectiveValue(a) * (a.qty || 1)))[0];
   box.innerHTML = '<div class="card"><div class="row between"><div><div class="tiny mut">COLLECTION VALUE</div>' +
     '<div class="big gold">' + money(total) + '</div><div class="small mut">' + S.cards.length +
     ' card' + (S.cards.length === 1 ? "" : "s") + ' filed</div></div>' +
     '<button class="btn sm" id="homeViewColl">View</button></div>' +
     (top ? '<p class="small mut" style="margin:10px 0 0">Most valuable: <b style="color:var(--on-surface)">' +
-      esc(top.name) + '</b> — ' + money(top.value) + '</p>' : "") + '</div>';
+      esc(top.name) + '</b> — ' + money(effectiveValue(top)) + '</p>' : "") + '</div>';
   const vb = $("#homeViewColl");
   if (vb) vb.onclick = () => showTab("collection");
 }
@@ -654,7 +708,7 @@ function startScan(photoMeta, photoUrl){
     toast("Scanning is paused right now — the remote switch is off. Manual add still works.");
     return;
   }
-  if (!canScan()){ openSub("pro", null, "Pro & scan packs"); return; }
+  if (!canScan()){ openSub("pro", null, "Pro"); return; }
   scanState = { photoMeta, photoUrl, cands:null, selCand:0, variant:null, grade:"raw-nm", priced:null };
   $("#scanIdle").style.display = "none";
   $("#scanBusy").style.display = "block";
@@ -732,11 +786,12 @@ function renderPriceBox(){
     const card = {
       id: uuid(), catalogId: sel.id, name: sel.name, cat: sel.cat, year: sel.year, set: sel.set, num: sel.num,
       variant: scanState.variant, grade: g.id, gradeLabel: g.label, qty: 1,
-      value: p.value, valueSource: p.source, valueDate: p.asOf, comps: p.comps,
+      value: p.value, valueSource: p.source, valueDate: p.asOf, comps: p.comps, userComps: [],
       paid: "", notes: "", addedAt: new Date().toISOString()
     };
     S.cards.unshift(card); save();
     toast("Filed. Your collection total updated.");
+    XP.success();
     hist = hist.filter(x => x.name !== "result");
     openSub("detail", card.id, "Card");
   };
@@ -748,11 +803,73 @@ function swatchHtml(e){
   return '<span class="swatch" style="background:' + bg + '">' + esc(initials) + '</span>';
 }
 
+/* Ratings gate (fleet standard, REVIEW-GATE-STANDARD.md): fires from a
+   success moment only, after the 3rd completed core action, at most once
+   per 30 days, at most twice lifetime, never while the Pro view shows. */
+const XP_SEEN = "scanonce_xp_sessions", XP_LAST = "scanonce_xp_last", XP_SHOWN = "scanonce_xp_shown", XP_COUNT = "scanonce_xp_count";
+const XP = {
+  sessions: 0,
+  init() {
+    try { this.sessions = (parseInt(localStorage.getItem(XP_SEEN) || "0", 10) || 0) + 1; localStorage.setItem(XP_SEEN, String(this.sessions)); }
+    catch (e) { this.sessions = 2; }
+  },
+  eligible() {
+    if (window.__curView === "pro") return false;
+    if (typeof current !== "undefined" && current && current.name === "pro") return false;
+    try {
+      if ((parseInt(localStorage.getItem(XP_COUNT) || "0", 10) || 0) < 3) return false;
+      if ((parseInt(localStorage.getItem(XP_SHOWN) || "0", 10) || 0) >= 2) return false;
+      const last = parseInt(localStorage.getItem(XP_LAST) || "0", 10) || 0;
+      if (last && Date.now() - last < 30 * 24 * 3600 * 1000) return false;
+    } catch (e) { return false; }
+    return true;
+  },
+  success() {
+    try { localStorage.setItem(XP_COUNT, String((parseInt(localStorage.getItem(XP_COUNT) || "0", 10) || 0) + 1)); } catch (e) {}
+    if (!this.eligible()) return;
+    if (!(window.ReviewBridge && ReviewBridge.requestReview)) return;
+    try {
+      localStorage.setItem(XP_LAST, String(Date.now()));
+      localStorage.setItem(XP_SHOWN, String((parseInt(localStorage.getItem(XP_SHOWN) || "0", 10) || 0) + 1));
+    } catch (e) {}
+    try { ReviewBridge.requestReview(); } catch (e) {}
+  }
+};
+XP.init();
+window.__onReviewResult = function(){};
+
+/* ================= user-entered sold comps (v1.2, FREE) =================
+   A user comp is the user's OWN record of a sale: {id, price, source,
+   date, seq} stored on the card itself (card.userComps), so it persists
+   in the app's existing localStorage state and rides the existing
+   backup/restore payload (which carries S.cards verbatim) with no new
+   storage, no network and no permission. The catalog/sample value on
+   the card (card.value, with its SAMPLE DATA labelling) is NEVER
+   overwritten by a user comp: the collection total and the card page
+   use the NEWEST user comp (by its date, then by entry order) while
+   one exists, and deleting the comps restores the sample-based value
+   exactly. User comps are always labelled "Your comp" — the user's own
+   entry, never presented as catalog or sample data. */
+function userComps(c){ return (c && Array.isArray(c.userComps)) ? c.userComps : []; }
+function newestUserComp(c){
+  const ucs = userComps(c);
+  if (!ucs.length) return null;
+  return ucs.slice().sort((a, b) =>
+    String(b.date || "").localeCompare(String(a.date || "")) ||
+    ((Number(b.seq) || 0) - (Number(a.seq) || 0)))[0];
+}
+function effectiveValue(c){
+  const uc = newestUserComp(c);
+  return uc ? (Number(uc.price) || 0) : (Number(c && c.value) || 0);
+}
+let ucEditId = null;   /* user-comp id being edited on the detail page */
+window.__ucTest = { userComps, newestUserComp, effectiveValue };
+
 /* ================= collection ================= */
 const CATS = ["All", "Baseball", "Basketball", "Football", "Hockey", "Pokémon", "Magic", "Yu-Gi-Oh!", "Other"];
 function renderCollection(){
   renderPlanBits();
-  const total = S.cards.reduce((a, c) => a + (Number(c.value) || 0) * (Number(c.qty) || 1), 0);
+  const total = S.cards.reduce((a, c) => a + effectiveValue(c) * (Number(c.qty) || 1), 0);
   $("#statTotal").textContent = money(total);
   $("#statCount").textContent = S.cards.reduce((a, c) => a + (Number(c.qty) || 1), 0);
   $("#statSets").textContent = new Set(S.cards.map(c => c.set)).size;
@@ -763,8 +880,8 @@ function renderCollection(){
     (S.filter === "All" || c.cat === S.filter) &&
     (!S.query || (c.name + " " + c.set + " " + c.year + " " + c.num + " " + c.variant).toLowerCase().includes(S.query.toLowerCase())));
   const by = {
-    "value-desc": (a, b) => (b.value * b.qty) - (a.value * a.qty),
-    "value-asc": (a, b) => (a.value * a.qty) - (b.value * b.qty),
+    "value-desc": (a, b) => (effectiveValue(b) * (b.qty || 1)) - (effectiveValue(a) * (a.qty || 1)),
+    "value-asc": (a, b) => (effectiveValue(a) * (a.qty || 1)) - (effectiveValue(b) * (b.qty || 1)),
     "name": (a, b) => a.name.localeCompare(b.name),
     "newest": (a, b) => b.addedAt.localeCompare(a.addedAt),
     "oldest": (a, b) => a.addedAt.localeCompare(b.addedAt)
@@ -775,15 +892,246 @@ function renderCollection(){
     '<button class="item" data-open="' + c.id + '">' + swatchHtml(catalogById(c.catalogId) || { name: c.name, cat: c.cat }) +
     '<span><b>' + esc(c.name) + '</b><br><span class="small mut">' + c.year + " · " + esc(c.set) + " · #" + esc(c.num) +
     '<br>' + esc(c.variant) + " · " + esc(c.gradeLabel || c.grade) + (c.qty > 1 ? " · ×" + c.qty : "") + '</span></span>' +
-    '<span class="val"><span class="v">' + money(c.value * (c.qty || 1)) + '</span><br><span class="tiny mut">' + esc(c.valueDate || "") + '</span></span></button>'
+    '<span class="val"><span class="v">' + money(effectiveValue(c) * (c.qty || 1)) + '</span><br><span class="tiny mut">' + esc(newestUserComp(c) ? ("Your comp · " + (newestUserComp(c).date || "")) : (c.valueDate || "")) + '</span></span></button>'
   ).join("") || (S.cards.length ? '<p class="mut small">No cards match that search or filter.</p>' : "");
   $$("#collList [data-open]").forEach(b => b.onclick = () => openSub("detail", b.dataset.open, "Card"));
 }
 function csvText(){
   const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
   const rows = [["Name","Category","Year","Set","Number","Variant","Grade","Qty","Value","Value source","Value date","Paid","Notes","Added"]];
-  S.cards.forEach(c => rows.push([c.name, c.cat, c.year, c.set, c.num, c.variant, c.gradeLabel || c.grade, c.qty, c.value, c.valueSource, c.valueDate, c.paid, c.notes, (c.addedAt || "").slice(0, 10)]));
+  S.cards.forEach(c => { const uc = newestUserComp(c); rows.push([c.name, c.cat, c.year, c.set, c.num, c.variant, c.gradeLabel || c.grade, c.qty, effectiveValue(c), uc ? ("Your comp — " + (uc.source || "Entered by you")) : c.valueSource, uc ? uc.date : c.valueDate, c.paid, c.notes, (c.addedAt || "").slice(0, 10)]); });
   return rows.map(r => r.map(q).join(",")).join("\r\n");
+}
+
+
+/* ================= duplicates & trade list (v1.5, FREE) =================
+   A duplicate is the same card owned 2+ times: same card (name,
+   category, year, set, number) in the same printing/variant and the
+   same grade. Copies are counted across the whole collection — a
+   record's quantity counts, and separate records of the same
+   printing + grade merge into one group. One copy of each card is
+   the keeper; the rest are spares — the cards a collector actually
+   trades or sells. Values use effectiveValue(), so a user's own
+   comp (v1.2) drives a duplicate's value exactly as it drives the
+   collection total, and the SAMPLE DATA labelling of catalog values
+   is untouched. The feature is free on every tier, derives entirely
+   from the existing collection records (no new storage, no new
+   permission, no network), so duplicates persist with the collection
+   and ride the existing backup/restore payload. */
+function dupeKey(c){
+  return [c.name || "", c.cat || "", c.year || "", c.set || "", c.num || "",
+          c.variant || "", c.grade || c.gradeLabel || ""]
+    .map(x => String(x).trim().toLowerCase()).join("\u0001");
+}
+function duplicateGroups(cards){
+  const map = new Map();
+  (cards || []).forEach(c => {
+    const k = dupeKey(c);
+    if (!map.has(k)) map.set(k, { key: k, name: c.name, cat: c.cat, year: c.year, set: c.set,
+      num: c.num, variant: c.variant, grade: c.grade, gradeLabel: c.gradeLabel || c.grade,
+      firstId: c.id, records: [] });
+    map.get(k).records.push(c);
+  });
+  const groups = [];
+  map.forEach(g => {
+    const totalQty = g.records.reduce((a, c) => a + (Number(c.qty) || 1), 0);
+    if (totalQty < 2) return;
+    const combinedValue = g.records.reduce((a, c) => a + effectiveValue(c) * (Number(c.qty) || 1), 0);
+    const unitValue = combinedValue / totalQty;
+    const spares = totalQty - 1;
+    groups.push({ key: g.key, name: g.name, cat: g.cat, year: g.year, set: g.set, num: g.num,
+      variant: g.variant, grade: g.grade, gradeLabel: g.gradeLabel, firstId: g.firstId,
+      totalQty, spares, combinedValue, unitValue, spareValue: unitValue * spares });
+  });
+  groups.sort((a, b) => (b.combinedValue - a.combinedValue) || String(a.name).localeCompare(String(b.name)));
+  return groups;
+}
+function tradeListText(groups){
+  const gs = groups || duplicateGroups(S.cards);
+  const today = new Date().toISOString().slice(0, 10);
+  const totalSpares = gs.reduce((a, g) => a + g.spares, 0);
+  const totalSpareValue = gs.reduce((a, g) => a + g.spareValue, 0);
+  let t = "ScanOnce trade list \u2014 duplicates only\n" +
+    "Made " + today + " from my ScanOnce collection. I keep one copy of each card; " +
+    "the spares below are available to trade.\n";
+  gs.forEach(g => {
+    t += "\n" + g.spares + " to trade \u2014 " + g.name + " \u00b7 " + g.year + " \u00b7 " + g.set +
+      " \u00b7 #" + g.num + " \u00b7 " + g.variant + " \u00b7 " + (g.gradeLabel || g.grade) +
+      " \u2014 " + money(g.unitValue) + " each (" + g.totalQty + " owned, " +
+      money(g.combinedValue) + " in total)";
+  });
+  t += "\n\nTotal: " + totalSpares + " card" + (totalSpares === 1 ? "" : "s") + " to trade \u00b7 about " +
+    money(totalSpareValue) + " in duplicate value.\n" +
+    "Values are the values shown in my ScanOnce collection \u2014 my own recorded comps where I have them.";
+  if (typeof Provider !== "undefined" && Provider.mode === "mock")
+    t += "\nCard values in this build are sample data (labelled SAMPLE DATA in the app) \u2014 check current sold prices before trading.";
+  return t;
+}
+window.__dupeTest = { dupeKey, duplicateGroups, tradeListText };
+function shareTradeList(){
+  const text = tradeListText(duplicateGroups(S.cards));
+  if (navigator.share){
+    try { navigator.share({ title: "ScanOnce trade list", text }); return; }
+    catch (e) { /* fall through to the save path */ }
+  }
+  dl("scanonce-trade-list.txt", text);
+  toast("Trade list saved as scanonce-trade-list.txt \u2014 share it from your downloads.");
+}
+function renderDuplicates(){
+  const box = $("#v-sub");
+  const groups = duplicateGroups(S.cards);
+  let h = '<div class="card"><h2>Duplicates &amp; trade list</h2>' +
+    '<p class="small mut">Cards you own <b>2 or more</b> of \u2014 the same card, in the same printing ' +
+    '(variant) and the same grade. Copies are counted across your whole collection, including a ' +
+    'card\'s quantity. One copy of each is your keeper; the rest are spares \u2014 the cards you ' +
+    'actually trade or sell. <b>Free on every tier</b>, like the rest of your collection.</p></div>';
+  if (!groups.length){
+    h += '<div class="card" id="dupeEmpty"><h3>No duplicates yet</h3>' +
+      '<p class="small mut" style="margin-bottom:0">When you own two or more of the same card \u2014 same printing ' +
+      'and grade \u2014 they will show up here with their combined value, and your trade list will be ' +
+      'one tap away.</p></div>';
+    box.innerHTML = h;
+    return;
+  }
+  const totalSpares = groups.reduce((a, g) => a + g.spares, 0);
+  const spareValue = groups.reduce((a, g) => a + g.spareValue, 0);
+  const combined = groups.reduce((a, g) => a + g.combinedValue, 0);
+  h += '<div class="card" id="dupeSummary"><div class="row between"><span><b>' + groups.length +
+    '</b> duplicate card' + (groups.length === 1 ? "" : "s") + '</span><span><b>' + totalSpares +
+    '</b> spare' + (totalSpares === 1 ? "" : "s") + ' to trade</span></div>' +
+    '<div class="kv" style="margin-top:8px"><span class="k">Combined duplicate value</span><span>' + money(combined) + '</span></div>' +
+    '<div class="kv"><span class="k">Spare value (the trade pile)</span><span>' + money(spareValue) + '</span></div></div>';
+  groups.forEach(g => {
+    h += '<button class="item dupegroup" data-dupe-open="' + esc(g.firstId) + '">' +
+      '<span><b>' + esc(g.name) + '</b><br><span class="small mut">' + g.year + " \u00b7 " + esc(g.set) +
+      " \u00b7 #" + esc(g.num) + '<br>' + esc(g.variant) + " \u00b7 " + esc(g.gradeLabel || g.grade) +
+      '</span></span>' +
+      '<span class="val"><span class="v">' + money(g.combinedValue) + '</span><br>' +
+      '<span class="tiny mut">\u00d7' + g.totalQty + ' owned \u00b7 ' + g.spares + ' to trade \u00b7 ' +
+      money(g.unitValue) + ' each</span></span></button>';
+  });
+  h += '<div class="card"><h3>Your trade list</h3>' +
+    '<p class="small mut">Plain text, built from your duplicates only \u2014 one tap to share it.</p>' +
+    '<pre id="tradeText" style="white-space:pre-wrap; word-break:break-word; font-size:13px; line-height:1.5; margin:0 0 12px">' +
+    esc(tradeListText(groups)) + '</pre>' +
+    '<button class="btn primary block" id="dupeShare">Share trade list</button>' +
+    '<div style="height:10px"></div>' +
+    '<button class="btn block" id="dupeSave">Save trade list as .txt</button></div>';
+  box.innerHTML = h;
+  $$("#v-sub [data-dupe-open]").forEach(b => b.onclick = () => openSub("detail", b.dataset.dupeOpen, "Card"));
+  $("#dupeShare").onclick = shareTradeList;
+  $("#dupeSave").onclick = () => { dl("scanonce-trade-list.txt", tradeListText(groups)); toast("Trade list saved as scanonce-trade-list.txt."); };
+}
+
+
+/* ================= collection summary share (v1.6, FREE) =================
+   A plain-text summary of the WHOLE collection — card count, total
+   estimated value and the top cards — that one tap copies, ready to
+   paste into a text or email. Values use effectiveValue(), so a
+   user's own comp (v1.2) drives a card's value exactly as it drives
+   the collection total, and the SAMPLE DATA labelling of catalog
+   values is untouched. The feature is free on every tier, derives
+   entirely from the existing collection records (no new storage, no
+   new permission, no network), so it always reflects the collection
+   on this phone. Copy routes: a native copyText bridge if one is
+   ever provided, then the web clipboard API, then selecting the
+   on-screen preview box so the user can copy by hand — no dead taps. */
+function collectionSummaryText(cards){
+  const cs = cards || S.cards;
+  const today = new Date().toISOString().slice(0, 10);
+  const totalCards = cs.reduce((a, c) => a + (Number(c.qty) || 1), 0);
+  const totalValue = cs.reduce((a, c) => a + effectiveValue(c) * (Number(c.qty) || 1), 0);
+  const sets = new Set(cs.map(c => c.set)).size;
+  let t = "ScanOnce collection summary\n" +
+    "Made " + today + " from my ScanOnce collection.\n\n" +
+    "Cards: " + totalCards + " (" + cs.length + " record" + (cs.length === 1 ? "" : "s") +
+    ", " + sets + " set" + (sets === 1 ? "" : "s") + ")\n" +
+    "Total estimated value: " + money(totalValue) + "\n";
+  if (cs.length){
+    const top = cs.slice().sort((a, b) =>
+      (effectiveValue(b) * (Number(b.qty) || 1)) - (effectiveValue(a) * (Number(a.qty) || 1))).slice(0, 5);
+    t += "\nTop cards:\n";
+    top.forEach((c, i) => {
+      const qty = Number(c.qty) || 1;
+      t += (i + 1) + ". " + c.name + " \u00b7 " + c.year + " \u00b7 " + c.set + " \u00b7 #" + c.num +
+        " \u00b7 " + c.variant + " \u00b7 " + (c.gradeLabel || c.grade) + " \u2014 " +
+        money(effectiveValue(c) * qty) + (qty > 1 ? " (" + money(effectiveValue(c)) + " each, \u00d7" + qty + ")" : "") + "\n";
+    });
+  }
+  t += "\nValues are the values shown in my ScanOnce collection \u2014 my own recorded comps where I have them.";
+  if (typeof Provider !== "undefined" && Provider.mode === "mock")
+    t += "\nCard values in this build are sample data (labelled SAMPLE DATA in the app) \u2014 check current sold prices for a real valuation.";
+  return t;
+}
+window.__summaryTest = { collectionSummaryText };
+function copyCollectionSummary(){
+  const text = collectionSummaryText(S.cards);
+  const box = $("#summaryText");
+  const st = $("#summaryStatus");
+  const done = () => {
+    if (st) st.textContent = "Summary copied \u2014 paste it into a text or email.";
+    toast("Collection summary copied.");
+    window.__summaryTest.lastCopy = text;
+  };
+  if (window.AndroidBridge && AndroidBridge.copyText){
+    try { AndroidBridge.copyText(text); done(); return; } catch (e) { /* fall through */ }
+  }
+  if (window.Android && Android.copyText){
+    try { Android.copyText(text); done(); return; } catch (e) { /* fall through */ }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, () => {
+      if (box){ box.focus(); box.select(); }
+      if (st) st.textContent = "The summary is selected above \u2014 copy it and send it on.";
+      window.__summaryTest.lastCopy = text;
+    });
+    return;
+  }
+  if (box){ box.focus(); box.select(); }
+  if (st) st.textContent = "The summary is selected above \u2014 copy it and send it on.";
+  window.__summaryTest.lastCopy = text;
+}
+function shareCollectionSummary(){
+  const text = collectionSummaryText(S.cards);
+  if (navigator.share){
+    try { navigator.share({ title: "ScanOnce collection summary", text }); return; }
+    catch (e) { /* fall through to the save path */ }
+  }
+  dl("scanonce-collection-summary.txt", text);
+  toast("Summary saved as scanonce-collection-summary.txt \u2014 share it from your downloads.");
+}
+function renderSummary(){
+  const box = $("#v-sub");
+  let h = '<div class="card"><h2>Collection summary</h2>' +
+    '<p class="small mut">A plain-text summary of your whole collection \u2014 how many cards, ' +
+    'what they add up to, and your most valuable cards. One tap copies it, ready to paste into ' +
+    'a text or email. <b>Free on every tier</b>, like the rest of your collection.</p></div>';
+  if (!S.cards.length){
+    h += '<div class="card" id="summaryEmpty"><h3>Nothing to summarise yet</h3>' +
+      '<p class="small mut" style="margin-bottom:0">Scan or add a card and your summary will show up ' +
+      'here \u2014 card count, total value and your top cards.</p></div>';
+    box.innerHTML = h;
+    return;
+  }
+  const totalCards = S.cards.reduce((a, c) => a + (Number(c.qty) || 1), 0);
+  const totalValue = S.cards.reduce((a, c) => a + effectiveValue(c) * (Number(c.qty) || 1), 0);
+  h += '<div class="card" id="summaryStats"><div class="row between"><span><b>' + totalCards +
+    '</b> card' + (totalCards === 1 ? "" : "s") + '</span><span>Total <b>' + money(totalValue) +
+    '</b></span></div></div>';
+  h += '<div class="card"><h3>Your summary</h3>' +
+    '<p class="small mut">Plain text, built from your collection on this phone \u2014 one tap copies it.</p>' +
+    '<textarea id="summaryText" readonly rows="12" style="width:100%; font-size:13px; line-height:1.5">' +
+    esc(collectionSummaryText(S.cards)) + '</textarea>' +
+    '<p class="small mut" id="summaryStatus" style="min-height:18px"></p>' +
+    '<button class="btn primary block" id="summaryCopy">Copy summary</button>' +
+    '<div style="height:10px"></div>' +
+    '<button class="btn block" id="summaryShare">Share summary</button>' +
+    '<div style="height:10px"></div>' +
+    '<button class="btn block" id="summarySave">Save summary as .txt</button></div>';
+  box.innerHTML = h;
+  $("#summaryCopy").onclick = copyCollectionSummary;
+  $("#summaryShare").onclick = shareCollectionSummary;
+  $("#summarySave").onclick = () => { dl("scanonce-collection-summary.txt", collectionSummaryText(S.cards)); toast("Summary saved as scanonce-collection-summary.txt."); };
 }
 
 /* ================= detail ================= */
@@ -791,12 +1139,19 @@ function renderDetail(id){
   const box = $("#v-sub");
   const c = S.cards.find(x => x.id === id);
   if (!c){ box.innerHTML = '<div class="card"><p class="mut">That card is no longer in your collection.</p></div>'; return; }
+  const ucTop = newestUserComp(c);
   let h = '<div class="card"><div class="row">' + swatchHtml(catalogById(c.catalogId) || { name: c.name, cat: c.cat }) +
     '<div><h2 style="margin:0">' + esc(c.name) + '</h2><div class="small mut">' + c.year + " · " + esc(c.set) + " · #" + esc(c.num) + " · " + esc(c.cat) + '</div></div></div>' +
     '<div class="tiny mut" style="margin-top:14px">ESTIMATED MARKET VALUE</div>' +
-    '<div class="big gold">' + money(c.value) + '</div>' +
-    '<div class="small mut">Source: <b style="color:var(--on-surface)">' + esc(c.valueSource || "—") + '</b> · as of ' + esc(c.valueDate || "—") + '</div>';
-  if (Provider.mode === "mock") h += ' <span class="sampletag">SAMPLE DATA</span>';
+    '<div class="big gold">' + money(effectiveValue(c)) + '</div>';
+  if (ucTop){
+    h += '<div class="small mut">Source: <b style="color:var(--on-surface)">Your comp — ' + esc(ucTop.source || "Entered by you") + '</b> · as of ' + esc(ucTop.date || "—") + '</div>' +
+      ' <span class="sampletag">YOUR COMP</span>' +
+      '<p class="tiny mut">This value is from your own comp below — your entry, not catalog data. The sample-based value for this card is ' + money(c.value) + (Provider.mode === "mock" ? ' <span class="sampletag">SAMPLE DATA</span>' : '') + '</p>';
+  } else {
+    h += '<div class="small mut">Source: <b style="color:var(--on-surface)">' + esc(c.valueSource || "—") + '</b> · as of ' + esc(c.valueDate || "—") + '</div>';
+    if (Provider.mode === "mock") h += ' <span class="sampletag">SAMPLE DATA</span>';
+  }
   h += '<div class="kv" style="margin-top:10px"><span class="k">Printing</span><span>' + esc(c.variant) + '</span></div>' +
     '<div class="kv"><span class="k">Grade / condition</span><span>' + esc(c.gradeLabel || c.grade) + '</span></div>' +
     '<div class="kv"><span class="k">You paid</span><span>' + (c.paid !== "" && c.paid != null ? money(c.paid) : "—") + '</span></div>' +
@@ -810,12 +1165,74 @@ function renderDetail(id){
     c.comps.forEach(x => { h += '<tr><td>' + esc(x.date) + '</td><td>' + esc(x.market) + '</td><td class="r"><b>' + money(x.price) + '</b></td></tr>'; });
     h += '</table></div>';
   }
+  /* ---- Your comps (v1.2, free): the user's own sold-price records ---- */
+  const ucsSorted = userComps(c).slice().sort((a, b) =>
+    String(b.date || "").localeCompare(String(a.date || "")) || ((Number(b.seq) || 0) - (Number(a.seq) || 0)));
+  const ucEditing = ucEditId ? (ucsSorted.find(x => x.id === ucEditId) || null) : null;
+  if (ucEditId && !ucEditing) ucEditId = null;
+  h += '<div class="card" id="userCompCard"><h3>Your comps</h3>' +
+    '<p class="small mut">Sold prices you record yourself — a sale you made or one you saw. Always free, on every tier. ' +
+    'Your comps are your own entries: each one is labelled <b>Your comp</b> and is never mixed into the sample data. ' +
+    'While this card has comps of yours, your newest comp (by its date) sets the value used in your collection total. ' +
+    'Delete your comps and the value goes back to the sample-based value above.</p>';
+  if (ucsSorted.length){
+    ucsSorted.forEach(x => {
+      h += '<div class="ucrow" data-uc="' + esc(x.id) + '" style="padding:8px 0; border-bottom:1px solid var(--outline)">' +
+        '<div class="row between"><span><span class="sampletag">Your comp</span> <b>' + money(x.price) + '</b><br>' +
+        '<span class="small mut">' + esc(x.source || "Entered by you") + ' · ' + esc(x.date || "") + '</span></span>' +
+        '<span><button class="btn sm" data-uc-edit="' + esc(x.id) + '">Edit</button> ' +
+        '<button class="btn sm" data-uc-del="' + esc(x.id) + '" style="color:var(--danger)">Delete</button></span></div></div>';
+    });
+  } else {
+    h += '<p class="small mut" id="ucEmpty">No comps of your own yet for this card.</p>';
+  }
+  h += '<label class="f" for="ucPrice">Sold price in dollars *</label>' +
+    '<input class="in" id="ucPrice" type="number" inputmode="decimal" step="0.01" min="0" placeholder="e.g. 125.00" value="' + (ucEditing ? esc(ucEditing.price) : "") + '">' +
+    '<label class="f" for="ucSource">Where it sold — your words *</label>' +
+    '<input class="in" id="ucSource" placeholder="e.g. eBay — my sale, local card shop" value="' + (ucEditing ? esc(ucEditing.source || "") : "") + '">' +
+    '<label class="f" for="ucDate">Sale date *</label>' +
+    '<input class="in" id="ucDate" type="date" value="' + (ucEditing ? esc(ucEditing.date || "") : new Date().toISOString().slice(0, 10)) + '">' +
+    '<div class="err" id="ucErr"></div>' +
+    '<button class="btn primary block" id="ucSave">' + (ucEditing ? "Save your comp" : "Add your comp") + '</button>' +
+    (ucEditing ? '<div style="height:10px"></div><button class="btn block" id="ucCancel">Cancel edit</button>' : '') +
+    '</div>';
   h += '<button class="btn block" id="dRefresh">Refresh value</button><div style="height:10px"></div>' +
     '<button class="btn block" id="dEdit">Edit details</button><div style="height:10px"></div>' +
     '<button class="btn block" id="dRemove" style="color:var(--danger)">Remove from collection</button>';
   box.innerHTML = h;
   $("#qMinus").onclick = () => { c.qty = Math.max(1, (c.qty || 1) - 1); save(); renderDetail(id); };
   $("#qPlus").onclick = () => { c.qty = (c.qty || 1) + 1; save(); renderDetail(id); };
+  /* ---- Your comps wiring (v1.2): add / edit / delete, all local ---- */
+  $$("#v-sub [data-uc-edit]").forEach(b => b.onclick = () => { ucEditId = b.dataset.ucEdit; renderDetail(id); });
+  $$("#v-sub [data-uc-del]").forEach(b => b.onclick = () => {
+    const delId = b.dataset.ucDel;
+    c.userComps = userComps(c).filter(x => x.id !== delId);
+    if (ucEditId === delId) ucEditId = null;
+    save(); renderDetail(id);
+    toast(userComps(c).length ? "Your comp deleted — your newest remaining comp sets the value." : "Your comp deleted — the value is back to the sample-based value.");
+  });
+  const ucCancelBtn = $("#ucCancel");
+  if (ucCancelBtn) ucCancelBtn.onclick = () => { ucEditId = null; renderDetail(id); };
+  const ucSaveBtn = $("#ucSave");
+  if (ucSaveBtn) ucSaveBtn.onclick = () => {
+    const err = $("#ucErr");
+    const price = Number($("#ucPrice").value);
+    const source = $("#ucSource").value.trim();
+    const date = $("#ucDate").value;
+    if (!($("#ucPrice").value || "").trim() || !(price > 0)){ err.textContent = "Enter the sold price — a number above zero."; return; }
+    if (!source){ err.textContent = "Say where it sold — your own words are fine."; return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")){ err.textContent = "Pick the sale date."; return; }
+    if (!Array.isArray(c.userComps)) c.userComps = [];
+    if (ucEditId){
+      const target = c.userComps.find(x => x.id === ucEditId);
+      if (target){ target.price = Math.round(price * 100) / 100; target.source = source; target.date = date; target.seq = Date.now(); }
+      ucEditId = null;
+      save(); renderDetail(id); toast("Your comp saved.");
+    } else {
+      c.userComps.push({ id: uuid(), price: Math.round(price * 100) / 100, source, date, seq: Date.now() });
+      save(); renderDetail(id); toast("Your comp added — your newest comp sets this card's value.");
+    }
+  };
   $("#dRefresh").onclick = () => {
     const e = catalogById(c.catalogId);
     if (!e){ toast("This card was added by hand — edit its value on the edit screen."); return; }
@@ -875,7 +1292,7 @@ function renderAddForm(editId){
     if (c){
       Object.assign(c, rec); save(); toast("Saved."); PRBack();
     } else {
-      const card = Object.assign({ id: uuid(), catalogId: null, qty: 1, valueSource: "Entered by hand", valueDate: new Date().toISOString().slice(0, 10), comps: [], addedAt: new Date().toISOString() }, rec);
+      const card = Object.assign({ id: uuid(), catalogId: null, qty: 1, valueSource: "Entered by hand", valueDate: new Date().toISOString().slice(0, 10), comps: [], userComps: [], addedAt: new Date().toISOString() }, rec);
       S.cards.unshift(card); save(); toast("Filed. Your collection total updated.");
       hist = hist.filter(x => x.name !== "addform");
       openSub("detail", card.id, "Card");
@@ -896,69 +1313,23 @@ function closeSheet(silent){
 
 <script>
 "use strict";
-/* ================= Pro & scan packs ================= */
-const PRO_FALLBACK_PRICE = "$4.99";
+/* ================= Pro (Full Edition — paid-upfront, no IAP) ================= */
 function renderPro(){
   const box = $("#v-sub");
-  const proPrice = billing.proPrice || PRO_FALLBACK_PRICE;
-  const packPrice = id => (billing.packPrices && billing.packPrices[id]) || PACK_FALLBACK[id];
   let h = "";
-  if (isPro()){
-    h += '<div class="card"><h2>Pro is on</h2><p class="mut">' +
-      "Your App Store subscription is active — unlimited scanning is on." +
-      '</p><p class="small mut">Manage or cancel an App Store subscription any time in App Store → Subscriptions. It renews automatically until cancelled.</p></div>';
-  } else {
-    h += '<div class="card"><h2>ScanOnce Pro</h2>' +
-      '<div class="big gold">' + esc(proPrice) + '<span class="small mut"> / month</span></div>' +
-      '<ul class="plain" style="margin-top:10px"><li>Unlimited card scanning</li>' +
-      '<li>Priority value refreshes</li><li>Everything in Free, always</li></ul>' +
-      '<p class="small mut">Subscription billed through App Store. It renews automatically ' +
-      'until you cancel, and you can cancel any time in App Store → Subscriptions — Pro ' +
-      'stays on until the end of the paid month. Your collection and exports are never locked, on any tier.</p>' +
-      '<button class="btn goldb block" id="buyProBtn">Go Pro — ' + esc(proPrice) + '/month</button>' +
-      '<div class="err" id="proErr"></div></div>';
+  h += '<div class="card"><h2>ScanOnce — Full Edition</h2>' +
+    '<p class="mut">Everything is included with your purchase: unlimited card scanning, ' +
+    'priority value refreshes, the full collection, CSV export and backup. ' +
+    'No in-app purchases, no subscription, nothing held back.</p></div>';
+  if (S.packCredits > 0){
+    h += '<div class="card"><h3>Your banked scan credits</h3><p class="small mut" style="margin-bottom:0">You have <b>' +
+      S.packCredits + '</b> scan-pack scans banked from before. They stay yours and are used after your free scans, exactly as before.</p></div>';
   }
-  h += '<div class="card"><h3>Just need more scans? Packs never expire</h3>';
-  [["scan_pack_25", "25 scans"], ["scan_pack_100", "100 scans"], ["scan_pack_300", "300 scans"]].forEach(([id, label]) => {
-    h += '<div class="row between" style="padding:8px 0; border-bottom:1px solid var(--outline)">' +
-      '<span><b>' + label + '</b><br><span class="small mut">One-time purchase · added to your balance</span></span>' +
-      '<button class="btn sm" data-pack="' + id + '">' + esc(packPrice(id)) + '</button></div>';
-  });
-  h += '<p class="small mut" style="margin-bottom:0">Pack scans are used after your free scans. Buying a pack does not start a subscription.</p><div class="err" id="packErr"></div></div>';
   h += '<div class="card"><h3>Where you stand</h3><div class="small">' +
-    (isPro() ? "Pro is active — scanning is unlimited." :
-      "Free scans left: <b>" + Math.max(0, FREE_SCANS - S.freeUsed) + "</b> of " + FREE_SCANS +
-      "<br>Pack scans banked: <b>" + S.packCredits + "</b>") + '</div>' +
-    '<div style="height:10px"></div><button class="btn block" id="restoreBtn">Restore purchases</button>' +
-    '<p class="tiny mut">Restore re-checks App Store for your subscription on this account.</p></div>';
+    "Full Edition is active — scanning is unlimited." + '</div></div>';
   box.innerHTML = h;
-  const buyBtn = $("#buyProBtn");
-  if (buyBtn) buyBtn.onclick = () => {
-    const err = $("#proErr"); err.textContent = "";
-    if (!window.BillingBridge){ err.textContent = "App Store billing is not reachable here, so nothing was charged. Open ScanOnce from your phone's app drawer and try again."; return; }
-    try{ BillingBridge.buyPro(); }catch(e){ err.textContent = "App Store didn't open the purchase. Nothing was charged — try again in a moment."; return; }
-    armBuyWatchdog("proErr", () => isPro());
-  };
-  $$("#v-sub [data-pack]").forEach(b => b.onclick = () => {
-    const err = $("#packErr"); err.textContent = "";
-    if (!window.BillingBridge){ err.textContent = "App Store billing is not reachable here, so nothing was charged."; return; }
-    const before = S.packCredits;
-    try{ BillingBridge.buyPack(b.dataset.pack); }catch(e){ err.textContent = "App Store didn't open the purchase. Nothing was charged — try again in a moment."; return; }
-    armBuyWatchdog("packErr", () => S.packCredits > before);
-  });
-  $("#restoreBtn").onclick = () => {
-    if (!window.BillingBridge){ toast("App Store billing is not reachable here."); return; }
-    try{ BillingBridge.restore(); }catch(e){}
-    toast("Checking App Store for your purchases…");
-  };
 }
-function armBuyWatchdog(errId, doneFn){
-  clearTimeout(buyWatchdog);
-  buyWatchdog = setTimeout(() => {
-    const err = document.getElementById(errId);
-    if (err && !doneFn()) err.textContent = "App Store didn't confirm that purchase, so nothing was charged. If you completed a payment and don't see it, tap Restore purchases.";
-  }, 8000);
-}
+
 /* ================= guide ================= */
 function renderGuide(){
   $("#v-sub").innerHTML =
@@ -966,9 +1337,14 @@ function renderGuide(){
   '<h3>Scanning</h3><p class="mut">Photograph the FRONT of the card, flat, in good light, with glare off foil and parallel finishes. One scan is used when a card is identified — a failed scan never costs you one. If scanning is ever paused by the remote switch (a data problem on our side), manual add and your collection keep working.</p>' +
   '<h3>Getting the right card</h3><p class="mut">The scanner offers its best matches in order. Always check the year, set and card number against the card in your hand — and then confirm the exact printing. Base, parallel, foil and refractor versions of the same card are different products with different prices; picking the wrong one is the most common way these apps lie to people, so ScanOnce makes you confirm it on purpose.</p>' +
   '<h3>Values, and where they come from</h3><p class="mut">A value is an estimate built from recently SOLD listings — never from asking prices. Every value shows its source and date, and the card page lists the actual sold listings behind it: date, marketplace, price. If a value looks wrong, the listings are right there to check. Values go stale; refresh from the card page.</p>' +
-  '<h3>Scans, packs and Pro</h3><p class="mut">Identifying a card costs real money per scan on our side, so scanning is metered honestly: ' + FREE_SCANS + ' free scans to start, one-time scan packs that never expire, or Pro at $4.99/month for unlimited scanning. Pro is a subscription — it renews automatically and you cancel any time in the App Store. Nothing about your collection is ever paywalled: viewing, totals, CSV export and backup are free on every tier.</p>' +
+  '<h3>Your own comps</h3><p class="mut">On any card in your collection you can record your own sold comp — the price, where it sold (in your words) and the date. It is free on every tier. Your comps sit beside the sample comps on the card page, each labelled "Your comp", because they are your entries, not catalog data. While a card has comps of yours, your newest one sets the value used in your collection total; delete them and the value goes back to the sample-based value. Your comps are stored with your collection on this phone and are included in your backup file, like the cards themselves.</p>' +
+  '<h3>Duplicates &amp; trade list</h3><p class="mut">The Collection screen\'s "Duplicates &amp; trade list" button groups the cards you own two or more of \u2014 the same card, printing and grade, counting quantity \u2014 with the duplicate count and combined value for each. One copy of each card is your keeper; the rest are spares, and the one-tap trade list is built from those spares only, as plain text you can share anywhere. It is free on every tier, and it works from the collection already on this phone \u2014 nothing new is stored or sent anywhere.</p>' +
+  '<h3>Collection summary</h3><p class="mut">The Collection screen\'s "Collection summary" button builds a plain-text summary of your whole collection \u2014 the card count, the total estimated value and your top cards \u2014 and one tap copies it, ready to paste into a text or email. It is free on every tier, and it is built from the collection already on this phone \u2014 nothing new is stored or sent anywhere.</p>' +
+  '<h3>Scans and Pro</h3><p class="mut">This is the full edition: scanning is unlimited and every feature is included with your purchase. There are no in-app purchases and no subscription. Nothing about your collection is ever paywalled: viewing, totals, CSV export and backup are all included.</p>' +
   '<h3>Your collection &amp; privacy</h3><p class="mut">Your collection is stored only on this phone. No account, no sign-up. A photo is sent to the identification service only when you scan, and is not kept. Export a CSV for a spreadsheet, or a full backup file you can restore later — including on a new phone.</p>' +
-  '<h3>Right now: sample data</h3><p class="mut">This build identifies from a bundled sample catalog and shows sample sold data, labelled SAMPLE DATA wherever it appears. The live identification and sold-data service connects behind the same screens — nothing about how the app works changes when it does.</p></div>';
+  '<h3>Right now: sample data</h3><p class="mut">This build identifies from a bundled sample catalog and shows sample sold data, labelled SAMPLE DATA wherever it appears. The live identification and sold-data service connects behind the same screens — nothing about how the app works changes when it does.</p>' +
+  '<h3>Document mode</h3><p class="mut">The document scanner (Home → "Scan a document to PDF", or More → Document scanner) turns paper into a clean PDF. Photograph each page; ScanOnce finds the page edges — drag a corner if it guessed wrong — straightens the perspective and cleans the page up. "Clean" gives you a crisp black-and-white page; "Photo" keeps the colour. Add pages in order, then Export PDF.</p>' +
+  '<p class="mut">Documents are made entirely on this phone: the photos are never uploaded, nothing is sent anywhere, and the PDF is built here and saved where you choose. Because a page costs us nothing to process, document scanning is free on every tier — no Pro, no page cap from us. Documents live in the app\'s document library on this phone; export the PDF to keep or share it. The collection backup covers your cards, not your documents.</p></div>';
 }
 
 /* ================= more / backup / restore / erase ================= */
@@ -1011,15 +1387,17 @@ function doRestore(file){
   reader.readAsText(file);
 }
 function doErase(){
-  openSheet("<h3 style='margin-top:0'>Erase everything?</h3><p class='mut small'>Your whole collection, scan balance and settings on this phone will be deleted. An App Store subscription is managed in the App Store and is not cancelled by erasing. This cannot be undone.</p>" +
+  openSheet("<h3 style='margin-top:0'>Erase everything?</h3><p class='mut small'>Your whole collection, your scanned documents, scan balance and settings on this phone will be deleted. This cannot be undone.</p>" +
     "<button class='btn block' id='shErase' style='color:var(--danger)'>Erase everything</button><div style='height:10px'></div>" +
     "<button class='btn block' id='shKeep2'>Keep my data</button>",
     () => {
       $("#shKeep2").onclick = closeSheet;
       $("#shErase").onclick = () => {
         try{
-          localStorage.removeItem(LS_KEY);
+          localStorage.removeItem(LS_KEY); localStorage.removeItem(PROMO_KEY); localStorage.removeItem(GUARD_KEY);
+          localStorage.removeItem(DOCS_KEY);
         }catch(e){}
+        docs = [];
         S = { cards:[], theme:"dark", freeUsed:0, packCredits:0, filter:"All", sort:"value-desc", query:"" };
         applyTheme(); closeSheet(); showTab("home");
         toast("Everything on this phone was erased.");
@@ -1031,13 +1409,449 @@ function applyTheme(){
   const tn = $("#themeName"); if (tn) tn.textContent = S.theme === "light" ? "Light" : "Dark";
 }
 
+/* ================= document mode (v1.1) =================
+   Paper documents -> clean multi-page PDFs, made ENTIRELY on this phone:
+   edge detection, perspective warp and page clean-up run in this page,
+   and the PDF is assembled here and saved through the same on-device
+   export path as every other file. No fetch, no upload, no account —
+   document photos never leave the device. Document mode is free on
+   every tier: a page costs us nothing to process, so there is nothing
+   honest to meter (recorded in BUILD-RECORD.md). */
+const DOCS_KEY = "scanonce_docs";
+const DOC_MAX_DIM = 1600;    /* longest edge of a stored page, px */
+const DOC_DETECT_DIM = 480;  /* longest edge used for edge detection */
+let docs = [];
+let docEdit = null;          /* the document open in the editor */
+let docReview = null;        /* {img, corners:[{x,y} x4 TL,TR,BR,BL], mode} while a fresh page is being reviewed */
+function docsLoad(){
+  try{
+    const raw = localStorage.getItem(DOCS_KEY);
+    const p = raw ? JSON.parse(raw) : null;
+    docs = (p && Array.isArray(p.docs)) ? p.docs : [];
+  }catch(e){ docs = []; }
+}
+function docsSave(){
+  try{ localStorage.setItem(DOCS_KEY, JSON.stringify({ app:"scanonce-docs", version:1, docs })); return true; }
+  catch(e){ return false; }
+}
+function docById(id){ return docs.find(d => d.id === id) || null; }
+function docSizeKb(d){ return Math.round(d.pages.reduce((a, p) => a + (p.jpg ? p.jpg.length : 0), 0) * 0.75 / 1024); }
+function dlBlob(name, blob){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+
+/* ---------- edge detection ----------
+   Downscale, Otsu-threshold the luminance (paper is normally the bright
+   region), then take the four diagonal extremes of the bright mask as
+   the page corners, averaged over a small band so one stray bright pixel
+   cannot drag a corner. If the bright region is implausible (nearly all
+   or nearly none of the frame), fall back to a near-full-frame quad.
+   The user can drag any corner on the review screen — detection is a
+   first guess, never a silent fact. */
+function docDetect(img){
+  const W0 = img.naturalWidth, H0 = img.naturalHeight;
+  const scale = Math.min(1, DOC_DETECT_DIM / Math.max(W0, H0));
+  const w = Math.max(2, Math.round(W0 * scale)), h = Math.max(2, Math.round(H0 * scale));
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  const cx = cv.getContext("2d", { willReadFrequently:true });
+  cx.drawImage(img, 0, 0, w, h);
+  const data = cx.getImageData(0, 0, w, h).data;
+  const n = w * h;
+  const lum = new Float32Array(n);
+  const hist = new Array(256).fill(0);
+  for (let i = 0; i < n; i++){
+    const l = 0.2126 * data[i*4] + 0.7152 * data[i*4+1] + 0.0722 * data[i*4+2];
+    lum[i] = l; hist[Math.max(0, Math.min(255, Math.round(l)))]++;
+  }
+  let sum = 0; for (let t = 0; t < 256; t++) sum += t * hist[t];
+  let sumB = 0, wB = 0, best = -1, thr = 127;
+  for (let t = 0; t < 256; t++){
+    wB += hist[t]; if (!wB) continue;
+    const wF = n - wB; if (!wF) break;
+    sumB += t * hist[t];
+    const mB = sumB / wB, mF = (sum - sumB) / wF, v = wB * wF * (mB - mF) * (mB - mF);
+    if (v > best){ best = v; thr = t; }
+  }
+  let bright = 0;
+  for (let i = 0; i < n; i++) if (lum[i] > thr) bright++;
+  const frac = bright / n;
+  if (frac > 0.04 && frac < 0.97){
+    let mnS = Infinity, mxS = -Infinity, mnD = Infinity, mxD = -Infinity;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+      if (lum[y*w + x] <= thr) continue;
+      const s = x + y, d = x - y;
+      if (s < mnS) mnS = s; if (s > mxS) mxS = s;
+      if (d < mnD) mnD = d; if (d > mxD) mxD = d;
+    }
+    const BAND = 6;
+    const acc = [ {s:0,x:0,y:0}, {s:0,x:0,y:0}, {s:0,x:0,y:0}, {s:0,x:0,y:0} ];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+      if (lum[y*w + x] <= thr) continue;
+      const s = x + y, d = x - y;
+      if (s - mnS <= BAND){ acc[0].s++; acc[0].x += x; acc[0].y += y; }
+      if (mxD - d <= BAND){ acc[1].s++; acc[1].x += x; acc[1].y += y; }
+      if (mxS - s <= BAND){ acc[2].s++; acc[2].x += x; acc[2].y += y; }
+      if (d - mnD <= BAND){ acc[3].s++; acc[3].x += x; acc[3].y += y; }
+    }
+    return acc.map(a => a.s ? { x: (a.x / a.s) / scale, y: (a.y / a.s) / scale } : { x: 0, y: 0 });
+  }
+  const mx = W0 * 0.04, my = H0 * 0.04;
+  return [ {x:mx, y:my}, {x:W0-mx, y:my}, {x:W0-mx, y:H0-my}, {x:mx, y:H0-my} ];
+}
+
+/* ---------- perspective warp + clean-up ---------- */
+function solve8(A, b){
+  const n = 8;
+  const M = A.map((row, i) => row.concat(b[i]));
+  for (let col = 0; col < n; col++){
+    let piv = col;
+    for (let r = col + 1; r < n; r++) if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+    if (Math.abs(M[piv][col]) < 1e-12) continue;
+    const tmp = M[col]; M[col] = M[piv]; M[piv] = tmp;
+    const div = M[col][col];
+    for (let j = col; j <= n; j++) M[col][j] /= div;
+    for (let r = 0; r < n; r++){
+      if (r === col) continue;
+      const f = M[r][col];
+      if (!f) continue;
+      for (let j = col; j <= n; j++) M[r][j] -= f * M[col][j];
+    }
+  }
+  return M.map(row => row[n]);
+}
+function docWarp(img, corners, mode){
+  const tl = corners[0], tr = corners[1], br = corners[2], bl = corners[3];
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  let W = Math.round(Math.max(dist(tl, tr), dist(bl, br)));
+  let H = Math.round(Math.max(dist(tl, bl), dist(tr, br)));
+  const m = Math.max(W, H);
+  if (m > DOC_MAX_DIM){ const k = DOC_MAX_DIM / m; W = Math.round(W * k); H = Math.round(H * k); }
+  W = Math.max(8, W); H = Math.max(8, H);
+  const dst = [ {x:0, y:0}, {x:W, y:0}, {x:W, y:H}, {x:0, y:H} ];
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++){
+    const x = dst[i].x, y = dst[i].y, u = corners[i].x, v = corners[i].y;
+    A.push([x, y, 1, 0, 0, 0, -u*x, -u*y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v*x, -v*y]); b.push(v);
+  }
+  const hh = solve8(A, b);
+  const sw = img.naturalWidth, sh = img.naturalHeight;
+  const scv = document.createElement("canvas"); scv.width = sw; scv.height = sh;
+  const scx = scv.getContext("2d", { willReadFrequently:true });
+  scx.drawImage(img, 0, 0);
+  const sd = scx.getImageData(0, 0, sw, sh);
+  const ocv = document.createElement("canvas"); ocv.width = W; ocv.height = H;
+  const ocx = ocv.getContext("2d");
+  const od = ocx.createImageData(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const den = hh[6]*x + hh[7]*y + 1;
+    const u = (hh[0]*x + hh[1]*y + hh[2]) / den, v = (hh[3]*x + hh[4]*y + hh[5]) / den;
+    const x0 = Math.floor(u), y0 = Math.floor(v), fx = u - x0, fy = v - y0;
+    let r = 0, g = 0, bl2 = 0;
+    for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++){
+      let xx = x0 + dx, yy = y0 + dy;
+      if (xx < 0) xx = 0; if (yy < 0) yy = 0; if (xx >= sw) xx = sw - 1; if (yy >= sh) yy = sh - 1;
+      const wgt = (dx ? fx : 1 - fx) * (dy ? fy : 1 - fy);
+      const idx = (yy * sw + xx) * 4;
+      r += sd.data[idx] * wgt; g += sd.data[idx+1] * wgt; bl2 += sd.data[idx+2] * wgt;
+    }
+    const o = (y * W + x) * 4;
+    od.data[o] = r; od.data[o+1] = g; od.data[o+2] = bl2; od.data[o+3] = 255;
+  }
+  ocx.putImageData(od, 0, 0);
+  if (mode === "clean") docLevels(ocx, W, H, true); else docLevels(ocx, W, H, false);
+  return ocv;
+}
+/* Levels stretch from the 2nd/98th luminance percentiles. In clean mode
+   the page also goes grayscale, so paper reads white and ink reads black. */
+function docLevels(cx, W, H, gray){
+  const id = cx.getImageData(0, 0, W, H), d = id.data, n = W * H;
+  const lum = new Float32Array(n);
+  for (let i = 0; i < n; i++) lum[i] = 0.2126 * d[i*4] + 0.7152 * d[i*4+1] + 0.0722 * d[i*4+2];
+  const sorted = Float32Array.from(lum).sort();
+  const lo = sorted[Math.floor(n * 0.02)], hi = sorted[Math.floor(n * 0.98)];
+  const range = Math.max(24, hi - lo);
+  const f = val => { const v = (val - lo) / range * 255; return v < 0 ? 0 : (v > 255 ? 255 : v); };
+  for (let i = 0; i < n; i++){
+    if (gray){ const v = f(lum[i]); d[i*4] = v; d[i*4+1] = v; d[i*4+2] = v; }
+    else { d[i*4] = f(d[i*4]); d[i*4+1] = f(d[i*4+1]); d[i*4+2] = f(d[i*4+2]); }
+  }
+  cx.putImageData(id, 0, 0);
+}
+
+/* ---------- minimal PDF writer (JPEG pages, DCTDecode) ---------- */
+function docJpegBytes(dataUrl){
+  const bin = atob(String(dataUrl).split(",")[1] || "");
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function buildPdfBytes(pages){
+  const enc = new TextEncoder();
+  const chunks = []; let len = 0; const offsets = {};
+  const push = u8 => { chunks.push(u8); len += u8.length; };
+  const pushStr = s => push(enc.encode(s));
+  const beginObj = id => { offsets[id] = len; pushStr(id + " 0 obj\n"); };
+  pushStr("%PDF-1.4\n");
+  beginObj(1); pushStr("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  let kids = "";
+  for (let i = 0; i < pages.length; i++) kids += (3 + 3*i) + " 0 R ";
+  beginObj(2); pushStr("<< /Type /Pages /Count " + pages.length + " /Kids [" + kids.trim() + "] >>\nendobj\n");
+  pages.forEach((p, i) => {
+    const jpg = docJpegBytes(p.jpg);
+    const pw = Math.max(36, Math.round(p.w * 72 / 150)), ph = Math.max(36, Math.round(p.h * 72 / 150));
+    const pageId = 3 + 3*i, contentId = 4 + 3*i, imgId = 5 + 3*i;
+    beginObj(pageId);
+    pushStr("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pw + " " + ph + "] /Resources << /XObject << /Im0 " + imgId + " 0 R >> >> /Contents " + contentId + " 0 R >>\nendobj\n");
+    const content = "q " + pw + " 0 0 " + ph + " 0 0 cm /Im0 Do Q\n";
+    beginObj(contentId);
+    pushStr("<< /Length " + content.length + " >>\nstream\n" + content + "endstream\nendobj\n");
+    beginObj(imgId);
+    pushStr("<< /Type /XObject /Subtype /Image /Width " + p.w + " /Height " + p.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.length + " >>\nstream\n");
+    push(jpg);
+    pushStr("\nendstream\nendobj\n");
+  });
+  const total = 3 + 3 * pages.length;
+  const xrefPos = len;
+  pushStr("xref\n0 " + total + "\n0000000000 65535 f \n");
+  for (let id = 1; id < total; id++) pushStr(String(offsets[id]).padStart(10, "0") + " 00000 n \n");
+  pushStr("trailer\n<< /Size " + total + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n");
+  const out = new Uint8Array(len);
+  let pos = 0;
+  chunks.forEach(c => { out.set(c, pos); pos += c.length; });
+  return out;
+}
+function docPdfName(d){
+  const base = String(d.title || "document").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase();
+  return (base || "document") + ".pdf";
+}
+function docExportPdf(){
+  const d = docEdit;
+  if (!d || !d.pages.length){ toast("Add at least one page first."); return; }
+  const bytes = buildPdfBytes(d.pages);
+  dlBlob(docPdfName(d), new Blob([bytes], { type:"application/pdf" }));
+  toast("PDF saved — " + d.pages.length + " page" + (d.pages.length === 1 ? "" : "s") + ", made on this phone.");
+}
+
+/* ---------- capture + review ---------- */
+function docBeginReview(img){
+  docReview = { img, corners: docDetect(img), mode: "clean" };
+  renderDocEdit();
+}
+function docOnPhotoFile(file){
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => { docBeginReview(img); };
+  img.onerror = () => { URL.revokeObjectURL(url); toast("That photo could not be read — try another."); };
+  img.src = url;
+}
+function drawDocOverlay(){
+  if (!docReview) return;
+  const svg = $("#docOverlay"); if (!svg) return;
+  const cs = docReview.corners;
+  const poly = $("#docQuad");
+  if (poly) poly.setAttribute("points", cs.map(c => c.x + "," + c.y).join(" "));
+  cs.forEach((c, i) => {
+    const h = svg.querySelector('[data-hdl="' + i + '"]');
+    if (h){ h.setAttribute("cx", c.x); h.setAttribute("cy", c.y); }
+  });
+}
+function docAcceptPage(){
+  return new Promise(resolve => {
+    if (!docReview || !docEdit){ resolve(null); return; }
+    const rv = docReview;
+    setTimeout(() => {
+      const cv = docWarp(rv.img, rv.corners, rv.mode);
+      const page = { jpg: cv.toDataURL("image/jpeg", 0.8), w: cv.width, h: cv.height };
+      docEdit.pages.push(page);
+      if (!docsSave()) toast("This phone's storage is full — the page is in this session but could not be saved. Export the PDF now to keep it.");
+      docReview = null;
+      renderDocEdit();
+      resolve(page);
+    }, 30);
+  });
+}
+
+/* ---------- screens ---------- */
+function openDocEditor(id){
+  if (id){ docEdit = docById(id); }
+  else {
+    docEdit = { id: uuid(), title: "Untitled document", createdAt: new Date().toISOString(), pages: [] };
+    docs.unshift(docEdit);
+    docsSave();
+  }
+  docReview = null;
+  if (docEdit) openSub("docedit", docEdit.id, "Document");
+}
+function renderDocs(){
+  docEdit = null; docReview = null;
+  const box = $("#v-sub");
+  let h = '<button class="btn primary block" id="docNew">New document</button><div style="height:12px"></div>';
+  if (!docs.length){
+    h += '<div class="card"><h3>No documents yet</h3>' +
+      '<p class="mut small">Photograph paper — a form, a letter, a stack of receipts — and ScanOnce ' +
+      'straightens it, cleans it up and builds a PDF. Everything happens on this phone; ' +
+      'document photos are never uploaded anywhere.</p></div>';
+  } else {
+    docs.forEach(d => {
+      h += '<button class="docrow" data-doc="' + d.id + '">' +
+        (d.pages.length ? '<img src="' + d.pages[0].jpg + '" alt="">' : '') +
+        '<span><b>' + esc(d.title || "Untitled document") + '</b><br><span class="small mut">' +
+        d.pages.length + ' page' + (d.pages.length === 1 ? "" : "s") + ' · ' + esc((d.createdAt || "").slice(0, 10)) +
+        ' · ' + docSizeKb(d) + ' KB</span></span><span class="chev" style="margin-left:auto; color:var(--on-variant)">›</span></button>';
+    });
+  }
+  box.innerHTML = h;
+  $("#docNew").onclick = () => openDocEditor(null);
+  $$("#v-sub [data-doc]").forEach(b => b.onclick = () => openDocEditor(b.dataset.doc));
+}
+function renderDocEdit(){
+  const box = $("#v-sub");
+  const d = docEdit;
+  if (!d){ box.innerHTML = '<div class="card"><p class="mut">That document is no longer here.</p></div>'; return; }
+  let h = "";
+  if (docReview){
+    const img = docReview.img;
+    h += '<p class="mut small" style="margin-top:0">Check the outline hugs the page. ' +
+      'Drag a corner if it is off — what is inside the outline becomes the page.</p>' +
+      '<div class="reviewwrap"><img id="docReviewImg" src="' + img.src + '" alt="Your document photo">' +
+      '<svg id="docOverlay" viewBox="0 0 ' + img.naturalWidth + ' ' + img.naturalHeight + '" preserveAspectRatio="none">' +
+      '<polygon class="quad" id="docQuad" points=""></polygon>' +
+      docReview.corners.map((c, i) => '<circle class="hdl" data-hdl="' + i + '" r="' + Math.max(14, img.naturalWidth * 0.035) + '"></circle>').join("") +
+      '</svg></div>' +
+      '<div class="chips" style="margin-bottom:12px">' +
+      '<button class="chip' + (docReview.mode === "clean" ? " sel" : "") + '" id="docModeClean">Clean — black &amp; white</button>' +
+      '<button class="chip' + (docReview.mode === "photo" ? " sel" : "") + '" id="docModePhoto">Photo — keep colour</button></div>' +
+      '<button class="btn primary block" id="docAccept">Use this page</button><div style="height:10px"></div>' +
+      '<button class="btn block" id="docRetake">Discard this photo</button>';
+    box.innerHTML = h;
+    drawDocOverlay();
+    $("#docModeClean").onclick = () => { docReview.mode = "clean"; renderDocEdit(); };
+    $("#docModePhoto").onclick = () => { docReview.mode = "photo"; renderDocEdit(); };
+    $("#docAccept").onclick = () => { toast("Cleaning up the page…"); docAcceptPage(); };
+    $("#docRetake").onclick = () => { docReview = null; renderDocEdit(); };
+    const svg = $("#docOverlay");
+    let dragIdx = -1;
+    const toSvg = e => {
+      const r = svg.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / r.width * img.naturalWidth, y: (e.clientY - r.top) / r.height * img.naturalHeight };
+    };
+    svg.addEventListener("pointerdown", e => {
+      const t = e.target;
+      if (t && t.dataset && t.dataset.hdl !== undefined){ dragIdx = Number(t.dataset.hdl); svg.setPointerCapture(e.pointerId); }
+    });
+    svg.addEventListener("pointermove", e => {
+      if (dragIdx < 0) return;
+      const p = toSvg(e);
+      docReview.corners[dragIdx] = {
+        x: Math.max(0, Math.min(img.naturalWidth, p.x)),
+        y: Math.max(0, Math.min(img.naturalHeight, p.y))
+      };
+      drawDocOverlay();
+    });
+    svg.addEventListener("pointerup", () => { dragIdx = -1; });
+    return;
+  }
+  h += '<label class="f" for="docTitle" style="margin-top:0">Document name</label>' +
+    '<input class="in" id="docTitle" value="' + esc(d.title || "") + '">' +
+    '<div style="height:12px"></div>';
+  if (!d.pages.length){
+    h += '<div class="card"><h3>No pages yet</h3><p class="mut small">Take a photo of the first page. ' +
+      'Lay it flat on a contrasting surface, in good light, and fill the frame with the page.</p></div>';
+  } else {
+    d.pages.forEach((p, i) => {
+      h += '<div class="docpage"><img src="' + p.jpg + '" alt="">' +
+        '<span><b>Page ' + (i + 1) + '</b><br><span class="tiny mut">' + p.w + ' × ' + p.h + '</span></span>' +
+        '<span class="acts">' +
+        '<button data-mv="-1" data-pi="' + i + '" aria-label="Move page up" ' + (i === 0 ? "disabled style='opacity:.4'" : "") + '>↑</button>' +
+        '<button data-mv="1" data-pi="' + i + '" aria-label="Move page down" ' + (i === d.pages.length - 1 ? "disabled style='opacity:.4'" : "") + '>↓</button>' +
+        '<button data-del="' + i + '" aria-label="Delete page" style="color:var(--danger)">✕</button>' +
+        '</span></div>';
+    });
+  }
+  h += '<div class="row"><button class="btn primary grow" id="docTake">Take a photo</button>' +
+    '<button class="btn grow" id="docPick">Pick a photo</button></div><div style="height:10px"></div>' +
+    '<button class="btn goldb block" id="docExport"' + (d.pages.length ? "" : " disabled") + '>Export as PDF</button>' +
+    '<p class="tiny mut" style="text-align:center">Made on this phone — the PDF is saved to the app\'s downloads, like every ScanOnce export.</p>';
+  if (d.pages.length){
+    h += '<button class="btn block" id="docDelete" style="color:var(--danger)">Delete this document</button>';
+  }
+  box.innerHTML = h;
+  $("#docTitle").addEventListener("change", e => { d.title = e.target.value.trim() || "Untitled document"; docsSave(); });
+  $("#docTake").onclick = () => $("#docCamInput").click();
+  $("#docPick").onclick = () => $("#docPickInput").click();
+  $("#docExport").onclick = docExportPdf;
+  $$("#v-sub [data-mv]").forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.pi), j = i + Number(b.dataset.mv);
+    if (j < 0 || j >= d.pages.length) return;
+    const t = d.pages[i]; d.pages[i] = d.pages[j]; d.pages[j] = t;
+    docsSave(); renderDocEdit();
+  });
+  $$("#v-sub [data-del]").forEach(b => b.onclick = () => {
+    d.pages.splice(Number(b.dataset.del), 1);
+    docsSave(); renderDocEdit();
+  });
+  const del = $("#docDelete");
+  if (del) del.onclick = () => openSheet(
+    "<h3 style='margin-top:0'>Delete this document?</h3><p class='mut small'>" + esc(d.title || "Untitled document") +
+    " and its " + d.pages.length + " page" + (d.pages.length === 1 ? "" : "s") +
+    " will be deleted from this phone. Export the PDF first if you want to keep it. This cannot be undone.</p>" +
+    "<button class='btn block' id='shDocDel' style='color:var(--danger)'>Delete it</button><div style='height:10px'></div>" +
+    "<button class='btn block' id='shDocKeep'>Keep it</button>",
+    () => {
+      $("#shDocKeep").onclick = closeSheet;
+      $("#shDocDel").onclick = () => {
+        docs = docs.filter(x => x.id !== d.id);
+        docsSave(); closeSheet(); docEdit = null; PRBack();
+        toast("Document deleted.");
+      };
+    });
+}
+
+/* Test hooks for the harness QC (same pattern as __setScanningForTest). */
+window.__docTest = {
+  loadImage(dataUrl){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => { docBeginReview(img); resolve({ w: img.naturalWidth, h: img.naturalHeight }); };
+      img.onerror = reject;
+      img.src = dataUrl;
+    });
+  },
+  corners(){ return docReview ? docReview.corners.map(c => ({ x: Math.round(c.x), y: Math.round(c.y) })) : null; },
+  setCorners(cs){ if (docReview){ docReview.corners = cs; drawDocOverlay(); } },
+  setMode(m){ if (docReview){ docReview.mode = m; renderDocEdit(); } },
+  accept(){ return docAcceptPage(); },
+  docs(){ return docs; },
+  editDoc(){ return docEdit; },
+  buildPdf(pages){ return buildPdfBytes(pages); },
+  reviewOpen(){ return !!docReview; }
+};
+
 /* ================= events ================= */
 $$(".tabbar button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 $("#subBack").onclick = () => PRBack();
 $("#sheetScrim").onclick = () => closeSheet();
 $("#heroScan").onclick = () => showTab("scan");
 $("#heroManual").onclick = () => openSub("addform", null, "Add a card by hand");
-$("#homeProBtn").onclick = () => openSub("pro", null, "Pro & scan packs");
+$("#heroDoc").onclick = () => openSub("docs", null, "Documents");
+$("#homeDocBtn").onclick = () => openSub("docs", null, "Documents");
+$("#mDocs").onclick = () => openSub("docs", null, "Documents");
+$("#docCamInput").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (f) docOnPhotoFile(f);
+});
+$("#docPickInput").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (f) docOnPhotoFile(f);
+});
+$("#homeProBtn").onclick = () => openSub("pro", null, "Pro");
 $("#emptyScan").onclick = () => showTab("scan");
 $("#takePhoto").onclick = () => $("#photoInput").click();
 $("#demoScan").onclick = () => startScan(null, null);
@@ -1051,11 +1865,12 @@ $("#photoInput").addEventListener("change", e => {
 $("#collSearch").addEventListener("input", e => { S.query = e.target.value; renderCollection(); });
 $("#collSort").addEventListener("change", e => { S.sort = e.target.value; save(); renderCollection(); });
 $("#collExport").onclick = () => dl("scanonce-collection.csv", csvText());
-$("#moreProBtn").onclick = () => openSub("pro", null, "Pro & scan packs");
+$("#collDupes").onclick = () => openSub("duplicates", null, "Duplicates & trade list");
+$("#collSummary").onclick = () => openSub("summary", null, "Collection summary");
+$("#moreProBtn").onclick = () => openSub("pro", null, "Pro");
 $("#mGuide").onclick = () => openSub("guide", null, "Guide");
 $("#mLanding").onclick = () => showTab("home");
 $("#mAdd").onclick = () => openSub("addform", null, "Add a card by hand");
-$("#mPromo").onclick = () => openSub("pro", null, "Pro & scan packs");
 $("#mBackup").onclick = doBackup;
 $("#mRestoreBtn").onclick = () => $("#restoreInput").click();
 $("#restoreInput").addEventListener("change", e => {
@@ -1071,8 +1886,45 @@ window.__setInsets = function(top, bottom){
   document.documentElement.style.setProperty("--sat", (top || 0) + "px");
   document.documentElement.style.setProperty("--sab", (bottom || 0) + "px");
 };
+/* ================= cross-promo (v1.3.0, CROSS-PROMO-STANDARD §1) =================
+   "More tools from Mergify Studios" card — Creator & small-business
+   money cluster (§3), live siblings only, host never lists itself.
+   Both placements: landing footer (xtools-home, last on Home) and the
+   More screen (xtools-more, last card). Taps call the native
+   Android.openStore("<package>") bridge (market:// first, https
+   fallback). With no bridge (preview/QC), a tap shows the search
+   toast — no dead taps. */
+var XP_SIBLINGS = [
+  ["KDP Print Toolkit", "Print-book trim, bleed and spine math for KDP authors.", "com.mergifystudios.kdpprinttoolkit"],
+  ["POD Profit Calculator", "True profit per print-on-demand product, after every fee.", "com.mergifystudios.podprofitcalc"],
+  ["Mileage Once: Mileage Log", "Mileage log with favorite places and a work-week planner.", "com.mergifystudios.mileageonce"],
+  ["ShiftPay Check", "Check your shift pay against what you should have earned.", "com.mergifystudios.shiftpaycheck"],
+  ["Massage SOAP Notes", "SOAP notes for massage therapists \u2014 fast, private, on-device.", "com.mergifystudios.massagesoapnotes"]
+];
+var XPROMO = {
+  init: function(){
+    var html = XP_SIBLINGS.map(function(s){
+      return '<button class="xrow" data-xpkg="' + s[2] + '"><span class="xt"><b>' + s[0] + '</b><span>' + s[1] + '</span></span><span class="go">\u203a</span></button>';
+    }).join("");
+    ["xtools-home", "xtools-more"].forEach(function(id){
+      var el = document.getElementById(id); if (el) el.innerHTML = html;
+    });
+    document.querySelectorAll("[data-xpkg]").forEach(function(b){
+      b.addEventListener("click", function(){ XPROMO.openStore(b.getAttribute("data-xpkg")); });
+    });
+  },
+  openStore: function(pkg){
+    if (window.Android && Android.openStore) { try { Android.openStore(pkg); return; } catch(e){} }
+    var name = pkg;
+    for (var i = 0; i < XP_SIBLINGS.length; i++) if (XP_SIBLINGS[i][2] === pkg) name = XP_SIBLINGS[i][0];
+    toast("Search \u2018" + name + "\u2019 on the App Store \u2014 by Mergify Studios");
+  }
+};
+
 load();
+docsLoad();
 applyTheme();
+XPROMO.init();
 showTab("home");
 billingRefresh();
 checkConfig();

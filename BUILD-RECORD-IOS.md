@@ -1,5 +1,7 @@
 # scanonce-ios — iOS Build Record
 
+> **PRICING SUPERSEDED — Jim's ruling, 2026-12-20 ("Should be .99"):** The $4.99/mo subscription + scan-pack model recorded below is DEAD on every platform. ScanOnce is **FREE + one-time $0.99 `pro_unlock`** (fleet standard), exactly like the Android v1.4.0 conversion already in flight. The 2026-11-19 subscription exception never had Jim's ruling behind it and the paid recognition service it was meant to fund was never bought. iOS consequences: create **ONE** StoreKit non-consumable (`scanonce_pro_unlock`, $0.99) — **no subscription group, no consumables**. The iOS port must be re-based on the Android v1.4 core (pro_unlock bridge shape) before its record is created; the v1.0.0-core staging below predates the conversion. The listing pack's subscription copy (incl. auto-renewal terms) is void — rewrite from the Android v1.4 listing at record creation. There are no iOS subscribers to grandfather (never launched on iOS).
+
 Stage: BUILDING (advanced from NOT STARTED on 2026-12-12, ios-port-push-daily) — scaffold + native side complete; compile-proof CI SUCCESS — run 48980627039 (push-triggered, mode=compile-proof, job "build" all steps ✓ incl. Archive with signing disabled; initial commit a383443).
 
 ## 2026-12-12
@@ -14,4 +16,41 @@ Stage: BUILDING (advanced from NOT STARTED on 2026-12-12, ios-port-push-daily) �
 - Listing pack prepared from the on-disk Play listing record: appstore/listing.md (name "ScanOnce: Card Scanner", subtitle "Card values from sold listings", full description incl. the sample-data disclosure line and the subscription auto-renewal terms + standard-EULA URL the subscription requires, keywords, Data Not Collected, privacy URL https://mergifystudios.com/scanonce/privacy.html). The Play v1.1 document-mode section is excluded (not in the shipped v1.0.0 core).
 
 ## Open items (next step)
-1. ASC app record (web UI only — known blocked via API) → create the 4 StoreKit products (subscription + 3 packs, IDs/prices in appstore/listing.md) → signed build → TestFlight → screenshots/metadata → submit.
+1. ASC app record (web UI only — known blocked via API) → re-base the port on the Android v1.4 pro_unlock core → create ONE StoreKit product (`scanonce_pro_unlock`, $0.99 non-consumable — NO subscription group, NO packs; see the 2026-12-20 ruling at the top of this file) → signed build → TestFlight → screenshots/metadata → submit.
+
+## 2026-12-29 — RE-BASED on Android v1.6.0 + UNLOCKED rebuild ($1.99 paid-upfront)
+
+- RE-BASE: www/ is now the filed Android **v1.6.0 (vc7)** core — asset
+  extracted from the signed v1.6 AAB (`base/assets/index.html`, 188,795 B,
+  SHA-256 `5db14cfb…` == the BUILD-RECORD.md in-APK/in-AAB asset hash).
+  Supersedes the v1.0.0 core staged 2026-12-12. v1.6 carries the v1.4
+  pro_unlock conversion shape plus document mode, your-own-comps,
+  duplicates/trade list and collection summary share.
+- UNLOCKED transform (run-20261229-portpush/transform-scanonce.py,
+  exact-match asserted): isPro pinned true; renderPro rewritten as a Full
+  Edition screen; buy/restore buttons, bindings and purchase branches
+  deleted together; `__onBilling`/`__onPack` stubbed no-ops;
+  billingRefresh no-op; plan line + scan-credit line pinned to Full
+  Edition copy; home Free-vs-Pro table rewritten "Everything is
+  included"; Guide "Scans and Pro" paragraph rewritten; erase-sheet
+  Play-subscription sentence cut. NO paywall, NO IAP in the binary.
+- PROMO CUT (Jim's 2026-12-02 ruling, re-applied to the new core):
+  More-screen promo button + binding removed, Pro-screen promo card
+  removed, applyPromo + PROMO_SALT/PROMO_HASHES + the SHA-256 helper
+  block deleted, backup promo-entitlement write and restore re-grant
+  deleted, promoActive() pinned false. Post-transform greps: 0 hits for
+  promo entry surfaces, BillingBridge.buy/restore/refresh, pro_unlock,
+  pro_monthly, "Google Play" (all → "App Store"), "$0.99".
+- HONESTY: SAMPLE DATA lines preserved verbatim (count 14 before/after,
+  asserted in the transform); values-are-estimates line kept.
+- NATIVE: bridge gained the v1.6 core's two missing surfaces —
+  AndroidBridge.copyText (UIPasteboard) and ReviewBridge.requestReview
+  (SKStoreReviewController, RecipeKeeper pattern, reports via
+  __onReviewResult(true)). StoreKit billing methods remain in the plugin
+  but are unreachable from the unlocked core.
+- VERSION: MARKETING_VERSION 1.6.0, CURRENT_PROJECT_VERSION 2. Repo
+  verified PUBLIC + 7/7 CI secrets present (GitHub API, 2026-12-29).
+- LISTING: appstore/listing.md rewritten from the filed Android listing
+  at $1.99 paid-upfront/no IAP (name "ScanOnce: Sports Card Scanner",
+  subtitle "Card values from sold listings", desc 3,994 chars,
+  privacy https://mergifystudios.com/scanonce/privacy.html — live 200).
