@@ -54,3 +54,9 @@ Stage: BUILDING (advanced from NOT STARTED on 2026-12-12, ios-port-push-daily) �
   at $1.99 paid-upfront/no IAP (name "ScanOnce: Sports Card Scanner",
   subtitle "Card values from sold listings", desc 3,994 chars,
   privacy https://mergifystudios.com/scanonce/privacy.html — live 200).
+- SUBMITTED 2026-12-29: ASC record 6853664152 created via iris; signed run
+  52531636583 SUCCESS; build 2 (1029d342) VALID, upload-verified
+  (warnings-only mail, zero "Action needed"); $1.99 price read back, 175
+  territories, 9 screenshots, 2.1 pack in review notes, App Privacy
+  published Data Not Collected, medical false, China x2
+  COLLECTED_VERIFY_NOT_NECESSARY; reviewSubmission → WAITING_FOR_REVIEW.
